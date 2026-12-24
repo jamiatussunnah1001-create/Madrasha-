@@ -347,6 +347,25 @@ body::before{background:radial-gradient(circle at 0% 0%,rgba(22,185,143,.14),tra
 :root:not([data-theme=dark]) .welcome{background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.9)),#fff var(--hero) left center/cover no-repeat}
 :root:not([data-theme=dark]) .content-card,:root:not([data-theme=dark]) .panel,:root:not([data-theme=dark]) .service{border-color:#e6ece9}
 </style>
+<style>
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}.qlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.qs{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px;cursor:pointer;box-shadow:var(--shadow);transition:.2s}.qs:hover{border-color:var(--g3)}
+.qn{width:38px;height:38px;flex-shrink:0;border-radius:12px;background:linear-gradient(135deg,var(--g2),var(--g3));color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.qs strong{display:block;font-size:14px;line-height:1.35}.qs small{color:var(--muted);font-size:11.5px}
+.qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px}.qtop h2{margin:0;font-size:19px;flex:1;min-width:140px}.qtop small{color:var(--muted)}
+.qctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.qctl select{border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:var(--bg);color:var(--ink);max-width:100%}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;transition:.25s}.qa.on{border-color:var(--g3);box-shadow:0 0 0 3px rgba(20,150,111,.28)}
+.qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.qnum{min-width:34px;height:30px;padding:0 10px;border-radius:15px;background:var(--soft);color:var(--acc);display:inline-grid;place-items:center;font-size:12.5px;font-weight:700}
+.qbtns button{border:1px solid var(--line);background:var(--bg);border-radius:10px;width:34px;height:34px;color:var(--acc);margin-left:6px;font-size:14px}
+.qar{font-family:'Amiri Quran','Amiri','Scheherazade New',serif;direction:rtl;text-align:right;line-height:2.15;color:var(--ink)}
+.qbn{margin-top:8px;font-size:14.5px;line-height:1.9;color:var(--ink);border-top:1px dashed var(--line);padding-top:8px}
+.qsh{margin:16px 0 8px;padding:8px 14px;border-radius:14px;background:linear-gradient(135deg,var(--g2),var(--g3));color:#fff;font-weight:700;font-size:15px;text-align:center}.qbism{text-align:center;font-family:'Amiri Quran','Amiri',serif;font-size:30px;margin:6px 0 14px;color:var(--acc)}
+.qcr{font-size:11.5px;color:var(--muted);line-height:1.7;margin:18px 2px 0}
+#qbar{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;width:min(94vw,520px);z-index:55;background:linear-gradient(135deg,#04261f,#0b5a45);color:#fff;border:1px solid var(--gold);border-radius:20px;padding:9px 12px;display:none;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+@media(min-width:801px){#qbar{bottom:18px}}
+#qbar button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;width:36px;height:36px;font-size:16px;margin-left:4px}.qbt{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
 </head>
 <body>
 <div id="splash"><div class="sp"><img src="" alt="" id="splashLogo"><h1>জামিয়াতুস সুন্নাহ<br>দারুল উলুম মহিলা মাদরাসা</h1><p>মাদরাসা শিক্ষা পরিবার</p></div></div>
@@ -529,7 +548,7 @@ const CKART='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAmcAAAGzCAYAAABq9bC1A
  }
  requestAnimationFrame(sweep)})();
 
-const P=[['home','হোম','⌂'],['about','মাদরাসা পরিচিতি','🏫'],['notice','নোটিশ','📢'],['class','জামাত','📚'],['student','ছাত্রী','🎓'],['attendance','হাজিরা','✅'],['teacher','শিক্ষকবৃন্দ','👳'],['biodata','শিক্ষকগণের বায়োডাটা','🪪'],['routine','ক্লাস রুটিন','📅'],['result','পরীক্ষার ফলাফল','📊'],['admit','প্রবেশপত্র','🎫'],['fees','ফি ও বেতন','💳'],['acct','হিসাব','💼']];
+const P=[['home','হোম','⌂'],['about','মাদরাসা পরিচিতি','🏫'],['quran','কোরআন শরীফ','📖'],['hadith','হাদিস','📜'],['notice','নোটিশ','📢'],['class','জামাত','📚'],['student','ছাত্রী','🎓'],['attendance','হাজিরা','✅'],['teacher','শিক্ষকবৃন্দ','👳'],['biodata','শিক্ষকগণের বায়োডাটা','🪪'],['routine','ক্লাস রুটিন','📅'],['result','পরীক্ষার ফলাফল','📊'],['admit','প্রবেশপত্র','🎫'],['fees','ফি ও বেতন','💳'],['acct','হিসাব','💼']];
 const R={
  async home(){
   const[n,t,c,s]=await Promise.all([dbList('notice').then(a=>a.filter(x=>!x.data.kind)),dbList('teacher',1),dbList('class',1),dbList('student')]),dp=ST.departments.split(',').filter(x=>x.trim()).length;
@@ -757,6 +776,8 @@ function makePDF(pages,PW=841.89,PH=595.28){
 function pdfDown(){const a=document.createElement('a');a.href=URL.createObjectURL(makePDF(PAGES,...(PAGES[0]&&PAGES[0].height>PAGES[0].width?[595.28,841.89]:[841.89,595.28])));a.download=PFILE;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 
 /* ===== ফি ও বেতন (শুধু দেখা) ===== */
+const feeTotal=d=>(+d.amount||0)+(+d.khana||0)+(+d.bidyut||0);
+const feeParts=d=>[['বেতন',d.amount],['খানা',d.khana],['বিদ্যুৎ',d.bidyut]].filter(x=>+x[1]>0).map(x=>x[0]+' ৳'+bn(x[1])).join(', ');
 R.fees=async()=>{
  const[cl,st,ex]=await Promise.all([dbList('class',1),dbList('student',1),dbList('exam',1)]),pays=await dbList(FTAB==='e'?'examfee':'salary',1);
  const nm=cl.map(c=>c.data.name);st.forEach(s=>{if(!nm.includes(s.data.cls))nm.push(s.data.cls)});
@@ -767,7 +788,7 @@ R.fees=async()=>{
  if(FTAB==='e'&&!ex.length)return hd('ফি ও বেতন','')+tabs+card(NOEX);
  let tp=0,tt=0,sum=0;
  const secs=nm.map(n=>{const all=st.filter(s=>s.data.cls===n).sort(rollSort);if(!all.length)return'';const pc=all.filter(s=>paid(s.id)).length;tt+=all.length;tp+=pc;
-  return card(all.map(s=>{const p=paid(s.id);if(p)sum+=+p.data.amount||0;return `<div class="row"><div><b>${esc(s.data.name)}</b> <small style="color:var(--muted)">রোল ${esc(s.data.roll)}</small></div>${p?`<span class="tag">✓ ৳${bn(p.data.amount)}</span>`:'<span class="tag" style="background:rgba(229,72,61,.14);color:#e5483d">বকেয়া</span>'}${p?`<button class="secondary" onclick="feeMsg('${s.id}')">✉️</button>`:''}<button class="secondary" onclick="feeEd('${s.id}')">✏️</button></div>`}).join(''),'🎓 '+esc(n)+` <span class="tag">${bn(pc)}/${bn(all.length)}</span>`)}).join('');
+  return card(all.map(s=>{const p=paid(s.id);if(p)sum+=feeTotal(p.data);return `<div class="row"><div><b>${esc(s.data.name)}</b> <small style="color:var(--muted)">রোল ${esc(s.data.roll)}</small>${p&&FTAB==='s'?`<br><small style="color:var(--muted)">${feeParts(p.data)}</small>`:''}</div>${p?`<span class="tag">✓ ৳${bn(feeTotal(p.data))}</span>`:'<span class="tag" style="background:rgba(229,72,61,.14);color:#e5483d">বকেয়া</span>'}${p?`<button class="secondary" onclick="feeMsg('${s.id}')">✉️</button>`:''}<button class="secondary" onclick="feeEd('${s.id}')">✏️</button></div>`}).join(''),'🎓 '+esc(n)+` <span class="tag">${bn(pc)}/${bn(all.length)}</span>`)}).join('');
  return hd('ফি ও বেতন','কে পরিশোধ করেছে আর কার বকেয়া — জামাত অনুযায়ী।')+tabs+card(sel+`<div class="warn" style="margin:0">মোট ${bn(tt)} জন · পরিশোধ ${bn(tp)} · বকেয়া ${bn(tt-tp)} · আদায় ৳${bn(sum)}</div>`)+(secs||card(none))
 };
 
@@ -1013,7 +1034,7 @@ const FORMS={
  year:{t:'শিক্ষাবর্ষ',f:[{k:'name',l:'নাম',r:1,h:'যেমন: ২০২৬'},{k:'start',l:'শুরুর তারিখ',t:'date',r:1},{k:'end',l:'শেষ তারিখ',t:'date',r:1},{k:'closed',l:'শিক্ষাবর্ষ বন্ধ করে দিন',t:'chk'}],val:d=>d.end<d.start?'শেষ তারিখ শুরুর আগে হতে পারে না':''},
  settings:{t:'মাদরাসার তথ্য',del:false,f:[{k:'established',l:'প্রতিষ্ঠার সন'},{k:'address',l:'ঠিকানা'},{k:'director',l:'পরিচালকের নাম'},{k:'designation',l:'পরিচালকের পদবি',h:'যেমন: মুহতামিম'},{k:'nazemId',l:'প্রধান শিক্ষক (শিক্ষকবৃন্দের তালিকা থেকে বাছুন)',t:'sel',o:()=>tOpts()},{k:'nazem',l:'অথবা নাম নিজে লিখুন (শিক্ষক তালিকায় না থাকলে)'},{k:'nazemDes',l:'প্রধান শিক্ষকের পদবি',h:'ফাঁকা থাকলে "নাযেমে তালিমাত" দেখাবে'},{k:'phone',l:'ফোন',t:'tel'},{k:'email',l:'ইমেইল'},{k:'website',l:'ওয়েবসাইট'},{k:'departments',l:'বিভাগসমূহ (কমা দিয়ে আলাদা)',h:'নাযেরা, হিফয, কিতাব'},{k:'description',l:'পরিচিতি',t:'area'},{k:'mission',l:'লক্ষ্য',t:'area'},{k:'facilities',l:'সুযোগ-সুবিধা'},{k:'logo',l:'লোগোর লিংক',t:'url'},{k:'dirPhoto',l:'পরিচালকের ছবির লিংক',t:'url'}]},
  examfee:{t:'পরীক্ষার ফি',delLabel:'🗑 বকেয়া করুন (মুছুন)',f:[{k:'amount',l:'টাকা',t:'num',r:1},{k:'date',l:'জমার তারিখ',t:'date'},{k:'admit',l:'প্রবেশপত্র নং (ঐচ্ছিক, ফাঁকা থাকলে নিজে তৈরি হবে)'}]},
- salary:{t:'মাসিক বেতন',delLabel:'🗑 বকেয়া করুন (মুছুন)',f:[{k:'amount',l:'টাকা',t:'num',r:1},{k:'date',l:'জমার তারিখ',t:'date'}]}
+ salary:{t:'মাসিক বেতন',delLabel:'🗑 বকেয়া করুন (মুছুন)',f:[{k:'amount',l:'মাসিক বেতন (টাকা)',t:'num',r:1},{k:'khana',l:'খানা খরচ (টাকা)',t:'num'},{k:'bidyut',l:'বিদ্যুৎ বিল (টাকা)',t:'num'},{k:'date',l:'জমার তারিখ',t:'date'}]}
 };
 
 const slotRow=s=>`<div class="sl"><select onchange="rtKit(0)">${Object.entries(KD).map(([k,v])=>`<option value="${k}" ${s.k===k?'selected':''}>${v[0]} ${v[1]}</option>`).join('')}</select><input inputmode="numeric" placeholder="মিনিট" value="${esc(s.d||'')}"><input placeholder="শিরোনাম / কিতাবের নাম" value="${esc(s.t||'')}" oninput="delete this.dataset.auto"><input placeholder="উস্তাদ (ঐচ্ছিক)" value="${esc(s.u||'')}"><button type="button" class="secondary" onclick="slotMove(this,-1)" title="উপরে">↑</button><button type="button" class="secondary" onclick="slotMove(this,1)" title="নিচে">↓</button><button type="button" class="secondary" onclick="this.parentNode.remove()" title="মুছুন">✕</button></div>`;
@@ -1603,6 +1624,163 @@ async function renew(){
  catch(e){if(!/সংযোগ হয়নি/.test(e.message)&&!live()){showLogin();syncUI()}}
  finally{RENEW=0}
 }
+/* ===== কোরআন শরীফ ও হাদিস (ইন্টারনেট থেকে আসে, একবার খুললে ফোনে জমা থাকে) ===== */
+const QN=['আল-ফাতিহা','আল-বাকারা','আলে ইমরান','আন-নিসা','আল-মায়িদা','আল-আনআম','আল-আরাফ','আল-আনফাল','আত-তাওবা','ইউনুস','হূদ','ইউসুফ','আর-রাদ','ইবরাহীম','আল-হিজর','আন-নাহল','বনী ইসরাঈল','আল-কাহফ','মারইয়াম','ত্বা-হা','আল-আম্বিয়া','আল-হাজ্জ','আল-মুমিনূন','আন-নূর','আল-ফুরকান','আশ-শুআরা','আন-নামল','আল-কাসাস','আল-আনকাবূত','আর-রূম','লুকমান','আস-সাজদাহ','আল-আহযাব','সাবা','ফাতির','ইয়াসীন','আস-সাফফাত','সোয়াদ','আয-যুমার','গাফির','হা-মীম আস-সাজদাহ','আশ-শূরা','আয-যুখরুফ','আদ-দুখান','আল-জাসিয়া','আল-আহকাফ','মুহাম্মাদ','আল-ফাতহ','আল-হুজুরাত','ক্বাফ','আয-যারিয়াত','আত-তূর','আন-নাজম','আল-ক্বামার','আর-রাহমান','আল-ওয়াক্বিয়া','আল-হাদীদ','আল-মুজাদালা','আল-হাশর','আল-মুমতাহিনা','আস-সাফ','আল-জুমুআ','আল-মুনাফিকূন','আত-তাগাবুন','আত-তালাক','আত-তাহরীম','আল-মুলক','আল-কালাম','আল-হাক্কাহ','আল-মাআরিজ','নূহ','আল-জিন','আল-মুযযাম্মিল','আল-মুদ্দাসসির','আল-ক্বিয়ামাহ','আদ-দাহর','আল-মুরসালাত','আন-নাবা','আন-নাযিআত','আবাসা','আত-তাকভীর','আল-ইনফিতার','আল-মুতাফফিফীন','আল-ইনশিকাক','আল-বুরূজ','আত-তারিক','আল-আ\u2019লা','আল-গাশিয়াহ','আল-ফাজর','আল-বালাদ','আশ-শামস','আল-লাইল','আদ-দুহা','আলাম নাশরাহ','আত-তীন','আল-আলাক','আল-কদর','আল-বাইয়্যিনাহ','আয-যিলযাল','আল-আদিয়াত','আল-ক্বারিআহ','আত-তাকাসুর','আল-আসর','আল-হুমাযাহ','আল-ফীল','কুরাইশ','আল-মাউন','আল-কাউসার','আল-কাফিরূন','আন-নাসর','আল-লাহাব','আল-ইখলাস','আল-ফালাক','আন-নাস'];
+const QC=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const QREC=[['ar.alafasy','মিশারী রাশিদ আল-আফাসী'],['ar.abdulbasitmurattal','আব্দুল বাসিত আব্দুস সামাদ'],['ar.husary','মাহমুদ খলীল আল-হুসারী'],['ar.abdurrahmaansudais','আব্দুর রহমান আস-সুদাইস'],['ar.minshawi','মুহাম্মাদ সিদ্দীক আল-মিনশাভী']];
+const QAPI='https://api.alquran.cloud/v1/';
+const QS={s:0,rec:localStorage.bs_rec||'ar.alafasy',ay:[],i:-1,fs:+localStorage.bs_qfs||30,tr:localStorage.bs_qtr!=='0',cont:true,aud:new Audio()};
+QS.aud.preload='none';
+let QCP=[];
+const toAscii=v=>String(v).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+async function qJson(url){
+ const ck='bq:'+url;
+ try{const c=localStorage.getItem(ck);if(c)return JSON.parse(c)}catch(e){}
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),30000);
+ try{
+  const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw 0;
+  const j=await r.json();
+  try{localStorage.setItem(ck,JSON.stringify(j))}catch(e){try{Object.keys(localStorage).filter(k=>k.startsWith('bq:')).forEach(k=>localStorage.removeItem(k));localStorage.setItem(ck,JSON.stringify(j))}catch(e2){}}
+  return j;
+ }catch(e){throw new Error('ইন্টারনেট সংযোগ নেই বা তথ্য আনা যায়নি — একটু পরে আবার চেষ্টা করুন')}
+ finally{clearTimeout(tm)}
+}
+const qRetry='<p><button class="primary" onclick="go()">আবার চেষ্টা করুন</button></p>';
+function qCredit(){return '<p class="qcr">কোরআনের বাংলা অনুবাদ: মাওলানা মুহিউদ্দীন খান। তথ্যসূত্র: alquran.cloud। প্রথমবার খুলতে ইন্টারনেট লাগে, এরপর ওই সূরা ফোনে জমা থাকে (তেলাওয়াত শুনতে ইন্টারনেট লাগবে)।</p>'}
+
+/* ---------- কোরআন ---------- */
+const JN=['আলিফ লাম মীম','সাইয়াকূল','তিলকার রুসুল','লান তানালূ','ওয়াল মুহসানাত','লা ইউহিব্বুল্লাহ','ওয়া ইযা সামিঊ','ওয়া লাউ আন্নানা','ক্বালাল মালাউ','ওয়ালামূ','ইয়াতাযিরূন','ওয়ামা মিন দাব্বাহ','ওয়ামা উবাররিউ','রুবামা','সুবহানাল্লাযী','ক্বাল আলাম','ইক্বতারাবা','ক্বাদ আফলাহা','ওয়া ক্বালাল্লাযীনা','আমান খালাক্বা','উতলু মা উহিয়া','ওয়ামান ইয়াক্বনুত','ওয়ামা লিয়া','ফামান আযলামু','ইলাইহি ইউরাদ্দু','হা-মীম','ক্বালা ফামা খাতবুকুম','ক্বাদ সামিআল্লাহ','তাবারাকাল্লাযী','আম্মা'];
+const JS=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+QS.m=localStorage.bs_qm||'s';QS.j=0;
+R.quran=async()=>{
+ const jm=QS.m==='j';
+ if(!QS.s&&!QS.j){
+  const last=+localStorage.bs_qlast||0;
+  return hd('কোরআন শরীফ','আরবি পাঠ, মাওলানা মুহিউদ্দীন খানের বাংলা অনুবাদ ও তেলাওয়াত।')+
+  `<div class="tabs"><button class="${jm?'':'on'}" onclick="qTab('s')">সূরা অনুযায়ী</button><button class="${jm?'on':''}" onclick="qTab('j')">পারা অনুযায়ী</button></div>`+
+  (last?`<p style="margin:0 0 12px"><button class="primary" onclick="qOpen(${last})">▶ শেষ পড়া: সূরা ${QN[last-1]}</button></p>`:'')+
+  `<input class="search" placeholder="${jm?'পারার নাম বা নম্বর লিখুন…':'সূরার নাম বা নম্বর লিখুন…'}" oninput="qFilter(this.value)">`+
+  (jm?`<div class="qgrid">${JN.map((n,i)=>`<div class="qs" data-k="${esc(n)} ${i+1} পারা ${esc(QN[JS[i][0]-1])}" onclick="qJuz(${i+1})"><span class="qn">${i+1}</span><div><strong>${esc(n)}</strong><small>সূরা ${esc(QN[JS[i][0]-1])}, আয়াত ${JS[i][1]}</small></div></div>`).join('')}</div>`
+  :`<div class="qgrid">${QN.map((n,i)=>`<div class="qs" data-k="${esc(n)} ${i+1}" onclick="qOpen(${i+1})"><span class="qn">${i+1}</span><div><strong>${esc(n)}</strong><small>${QC[i]} আয়াত</small></div></div>`).join('')}</div>`)+qCredit();
+ }
+ const n=QS.s,jz=QS.j;let d;
+ try{d=await qJson(`${QAPI}${jz?'juz/'+jz:'surah/'+n}/editions/quran-uthmani,bn.bengali,${QS.rec}`)}
+ catch(e){return qBar0()+card(esc(e.message)+qRetry)}
+ const[ar,tr,au]=d.data;
+ QS.ay=ar.ayahs.map((a,i)=>({s:(a.surah&&a.surah.number)||n,n:a.numberInSurah,ar:a.text,bn:(tr.ayahs[i]||{}).text||'',au:(au.ayahs[i]||{}).audio||''}));
+ QS.ay.forEach(a=>{if(a.n===1&&a.s!==1&&a.s!==9){const w=a.ar.split(' ');if(w.length>4)a.ar=w.slice(4).join(' ')}});
+ QCP=QS.ay.map(a=>`${a.ar}\n${a.bn}\n— সূরা ${QN[a.s-1]}, আয়াত ${a.n}`);
+ if(!jz)localStorage.bs_qlast=n;
+ const bism='<div class="qbism">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>';
+ return qBar0()+
+ `<div class="qctl"><select onchange="qRec(this.value)" aria-label="ক্বারী">${QREC.map(r=>`<option value="${r[0]}"${r[0]===QS.rec?' selected':''}>${r[1]}</option>`).join('')}</select>
+ <button class="secondary" onclick="qFs(-3)">আ−</button><button class="secondary" onclick="qFs(3)">আ+</button>
+ <button class="secondary" onclick="qTr()">${QS.tr?'অনুবাদ লুকান':'অনুবাদ দেখান'}</button>
+ <label style="font-size:12.5px;display:flex;gap:5px;align-items:center"><input type="checkbox" ${QS.cont?'checked':''} onchange="QS.cont=this.checked"> ধারাবাহিক</label></div>
+ <p style="margin:0 0 12px"><button class="primary" onclick="qPlay(0)">${jz?'▶ পুরো পারা শুনুন':'▶ পুরো সূরা শুনুন'}</button></p>`+
+ QS.ay.map((a,i)=>{
+  const pre=(jz&&(i===0||a.n===1)?`<div class="qsh">সূরা ${esc(QN[a.s-1])}</div>`:'')+(a.n===1&&a.s!==1&&a.s!==9?bism:'');
+  return pre+`<div class="qa" id="qa${i}"><div class="qh"><span class="qnum">${a.n}</span><span class="qbtns"><button onclick="qPlay(${i})" aria-label="শুনুন">▶</button><button onclick="qCopy(${i})" aria-label="কপি">📋</button></span></div><div class="qar" style="font-size:${QS.fs}px">${esc(a.ar)}</div>${QS.tr?`<div class="qbn">${esc(a.bn)}</div>`:''}</div>`}).join('')+
+ (jz?`<div class="qctl" style="justify-content:space-between;margin-top:14px">${jz>1?`<button class="secondary" onclick="qJuz(${jz-1})">← পারা ${jz-1}</button>`:'<span></span>'}${jz<30?`<button class="secondary" onclick="qJuz(${jz+1})">পারা ${jz+1} →</button>`:'<span></span>'}</div>`
+ :`<div class="qctl" style="justify-content:space-between;margin-top:14px">${n>1?`<button class="secondary" onclick="qOpen(${n-1})">← ${QN[n-2]}</button>`:'<span></span>'}${n<114?`<button class="secondary" onclick="qOpen(${n+1})">${QN[n]} →</button>`:'<span></span>'}</div>`)+qCredit();
+};
+function qBar0(){const j=QS.j,n=QS.s;return `<div class="qtop"><button class="secondary" onclick="qBack()">← তালিকা</button><h2>${j?`পারা ${j} · ${esc(JN[j-1])}`:`সূরা ${esc(QN[n-1])}`}</h2>${j?'':`<small>${QC[n-1]} আয়াত</small>`}</div>`}
+function qTab(m){QS.m=m;localStorage.bs_qm=m;go(1)}
+function qJuz(n){QS.j=n;QS.s=0;qStop();if(location.hash==='#quran')go();else location.hash='quran';scrollTo({top:0})}
+function qFilter(v){v=toAscii(v).trim();document.querySelectorAll('.qs').forEach(e=>{e.style.display=!v||e.dataset.k.includes(v)?'':'none'})}
+function qOpen(n){QS.s=n;QS.j=0;qStop();if(location.hash==='#quran')go();else location.hash='quran';scrollTo({top:0})}
+function qBack(){qStop();QS.s=0;QS.j=0;go()}
+function qFs(d){QS.fs=Math.max(20,Math.min(56,QS.fs+d));localStorage.bs_qfs=QS.fs;document.querySelectorAll('.qar').forEach(e=>e.style.fontSize=QS.fs+'px')}
+function qTr(){QS.tr=!QS.tr;localStorage.bs_qtr=QS.tr?'1':'0';go(1)}
+async function qRec(v){
+ QS.rec=v;localStorage.bs_rec=v;qStop();
+ try{const d=await qJson(`${QAPI}${QS.j?'juz/'+QS.j:'surah/'+QS.s}/${v}`);d.data.ayahs.forEach((a,i)=>{if(QS.ay[i])QS.ay[i].au=a.audio});flash('✅ ক্বারী বদলানো হয়েছে',2500)}
+ catch(e){flash('❌ এই ক্বারীর অডিও আনা যায়নি',3500)}
+}
+function qCopy(i){const t=QCP[i];if(!t)return;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>flash('📋 কপি হয়েছে',2000)).catch(()=>flash('কপি করা যায়নি',2500))}
+function qPlayer(on){
+ let b=$('#qbar');
+ if(!b){b=document.createElement('div');b.id='qbar';b.innerHTML='<div class="qbt" id="qbT"></div><div class="qbc"><button onclick="qStep(-1)" aria-label="আগের">⏮</button><button id="qbP" onclick="qTog()" aria-label="থামান">⏸</button><button onclick="qStep(1)" aria-label="পরের">⏭</button><button onclick="qStop()" aria-label="বন্ধ">✖</button></div>';document.body.appendChild(b)}
+ b.style.display=on?'flex':'none';
+}
+function qPlay(i){
+ const a=QS.ay[i];if(!a)return;
+ if(!a.au){flash('❌ এই আয়াতের অডিও পাওয়া যায়নি',3000);return}
+ QS.i=i;QS.aud.src=a.au;
+ QS.aud.play().catch(()=>flash('❌ তেলাওয়াত চালু হয়নি — ইন্টারনেট দেখুন',3500));
+ qPlayer(1);$('#qbT').textContent='সূরা '+QN[a.s-1]+' · আয়াত '+a.n;$('#qbP').textContent='⏸';
+ document.querySelectorAll('.qa.on').forEach(e=>e.classList.remove('on'));
+ const e=$('#qa'+i);if(e){e.classList.add('on');e.scrollIntoView({block:'center',behavior:'smooth'})}
+}
+function qTog(){const a=QS.aud;if(a.paused){a.play();$('#qbP').textContent='⏸'}else{a.pause();$('#qbP').textContent='▶'}}
+function qStep(d){const j=QS.i+d;if(j>=0&&j<QS.ay.length)qPlay(j)}
+function qStop(){
+ try{QS.aud.pause();QS.aud.removeAttribute('src');QS.aud.load()}catch(e){}
+ QS.i=-1;qPlayer(0);document.querySelectorAll('.qa.on').forEach(e=>e.classList.remove('on'));
+}
+QS.aud.addEventListener('ended',()=>{if(QS.cont&&QS.i+1<QS.ay.length)qPlay(QS.i+1);else qStop()});
+QS.aud.addEventListener('error',()=>{if(QS.i>=0)flash('❌ অডিও লোড হয়নি',3000)});
+addEventListener('hashchange',()=>{if(location.hash!=='#quran')qStop()});
+
+/* ---------- হাদিস ---------- */
+const HB=[['bukhari','সহীহ বুখারী','📗',97],['muslim','সহীহ মুসলিম','📘',56],['abudawud','সুনানে আবু দাউদ','📙',43],['tirmidhi','জামে তিরমিযী','📕',49],['nasai','সুনানে নাসাঈ','📓',51],['ibnmajah','সুনানে ইবনে মাজাহ','📔',37]];
+const HU=['https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/','https://fastly.jsdelivr.net/gh/fawazahmed0/hadith-api@1/','https://gcore.jsdelivr.net/gh/fawazahmed0/hadith-api@1/'];
+const HS={b:'',sec:null,list:[],shown:0,meta:null};
+async function hJson(path){for(const u of HU){try{return await qJson(u+path)}catch(e){}}throw new Error('ইন্টারনেট সংযোগ নেই বা তথ্য আনা যায়নি — একটু পরে আবার চেষ্টা করুন')}
+const hBook=()=>HB.find(x=>x[0]===HS.b)||HB[0];
+function hCard(h,i){
+ return `<div class="qa"><div class="qh"><span class="qnum">নং ${esc(h.n)}</span><span class="qbtns"><button onclick="hCopy(${i})" aria-label="কপি">📋</button></span></div>${h.ar?`<div class="qar" style="font-size:${QS.fs}px">${esc(h.ar)}</div>`:''}<div class="qbn" ${h.ar?'':'style="border:0;padding:0;margin:0"'}>${h.bn?esc(h.bn):'<i style="color:var(--muted)">(এই হাদিসের বাংলা অনুবাদ পাওয়া যায়নি)</i>'}</div>${h.g?`<div style="margin-top:8px"><span class="tag">মান: ${esc(h.g)}</span></div>`:''}</div>`;
+}
+R.hadith=async()=>{
+ if(!HS.b){
+  return hd('হাদিস','আরবি মূল পাঠ ও বাংলা অর্থসহ — কুতুবুস সিত্তাহ।')+
+  `<div class="qgrid">${HB.map(b=>`<div class="qs" onclick="hOpen('${b[0]}')"><span class="qn">${b[2]}</span><div><strong>${b[1]}</strong><small>অধ্যায় অনুযায়ী পড়ুন</small></div></div>`).join('')}</div>`+hCredit();
+ }
+ const bk=hBook();
+ if(HS.sec===null){
+  let secs=[];
+  try{
+   const m=await hJson(`editions/ben-${bk[0]}/sections/1.json`),s=(m.metadata||{}).section||{},sd=(m.metadata||{}).section_details||{};
+   secs=Object.keys(s).map(Number).sort((a,b)=>a-b).filter(k=>k>0||s[k]).map(k=>({k,t:s[k]||('অধ্যায় '+k),c:sd[k]&&sd[k].hadithnumber_first!=null?`${sd[k].hadithnumber_first}–${sd[k].hadithnumber_last}`:''}));
+  }catch(e){return hBar(bk[1],'hBack()')+card(esc(e.message)+qRetry)}
+  if(!secs.length)secs=Array.from({length:bk[3]},(_,i)=>({k:i+1,t:'অধ্যায় '+(i+1),c:''}));
+  return hBar(bk[1],'hBack()')+
+  `<div class="panel"><h3>🔎 নম্বর দিয়ে হাদিস খুঁজুন</h3><div style="display:flex;gap:8px"><input class="search" id="hNum" inputmode="numeric" placeholder="হাদিস নম্বর" style="margin:0"><button class="primary" onclick="hGo()">খুঁজুন</button></div><div id="hOne" style="margin-top:12px"></div></div>`+
+  `<div class="qlist">${secs.map(s=>`<div class="qs" onclick="hSec(${s.k})"><span class="qn">${s.k}</span><div><strong>${esc(s.t)}</strong>${s.c?`<small>হাদিস ${esc(s.c)}</small>`:''}</div></div>`).join('')}</div>`+hCredit();
+ }
+ let b,a;
+ try{[b,a]=await Promise.all([hJson(`editions/ben-${bk[0]}/sections/${HS.sec}.json`),hJson(`editions/ara-${bk[0]}/sections/${HS.sec}.json`).catch(()=>null)])}
+ catch(e){return hBar(bk[1],'hBack()')+card(esc(e.message)+qRetry)}
+ const am={};((a&&a.hadiths)||[]).forEach(h=>{am[h.hadithnumber]=h.text});
+ HS.list=(b.hadiths||[]).map(h=>({n:h.hadithnumber,bn:h.text||'',ar:am[h.hadithnumber]||'',g:(h.grades||[]).map(x=>x.grade).filter(Boolean).join(', ')}));
+ HS.shown=Math.min(25,HS.list.length);
+ const t=((b.metadata||{}).section||{})[HS.sec]||('অধ্যায় '+HS.sec);
+ return hBar(bk[1]+' · '+t,'hBack()')+
+ (HS.list.length?`<div id="hlist">${HS.list.slice(0,HS.shown).map(hCard).join('')}</div><p id="hmore" style="text-align:center">${HS.shown<HS.list.length?`<button class="primary" onclick="hMore()">আরও দেখুন (${HS.list.length-HS.shown}টি বাকি)</button>`:''}</p>`:card('এই অধ্যায়ে কোনো হাদিস পাওয়া যায়নি।'))+hCredit();
+};
+const hBar=(t,fn)=>`<div class="qtop"><button class="secondary" onclick="${fn}">← পেছনে</button><h2>${esc(t)}</h2></div>`;
+const hCredit=()=>'<p class="qcr">তথ্যসূত্র: ওপেন-সোর্স hadith-api (fawazahmed0)। বাংলা অনুবাদ ওই ডেটাসেটের অন্তর্ভুক্ত। কোনো মাসআলায় সন্দেহ হলে নির্ভরযোগ্য আলেমের কাছে যাচাই করুন। ইন্টারনেট লাগে; একবার খুললে ওই অংশ ফোনে জমা থাকে।</p>';
+function hOpen(b){HS.b=b;HS.sec=null;go();scrollTo({top:0})}
+function hSec(s){HS.sec=s;go();scrollTo({top:0})}
+function hBack(){if(HS.sec!==null)HS.sec=null;else HS.b='';go();scrollTo({top:0})}
+function hMore(){
+ const n=Math.min(HS.shown+25,HS.list.length);
+ $('#hlist').insertAdjacentHTML('beforeend',HS.list.slice(HS.shown,n).map((h,j)=>hCard(h,HS.shown+j)).join(''));
+ HS.shown=n;$('#hmore').innerHTML=n<HS.list.length?`<button class="primary" onclick="hMore()">আরও দেখুন (${HS.list.length-n}টি বাকি)</button>`:'';
+}
+function hCopy(i){const h=HS.list[i];if(!h)return;const t=`${h.ar?h.ar+'\n':''}${h.bn}\n— ${hBook()[1]}, হাদিস নং ${h.n}`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>flash('📋 কপি হয়েছে',2000)).catch(()=>flash('কপি করা যায়নি',2500))}
+async function hGo(){
+ const n=parseInt(toAscii($('#hNum').value),10),o=$('#hOne'),bk=hBook();
+ if(!n){o.innerHTML='<div class="msg">একটি হাদিস নম্বর লিখুন</div>';return}
+ o.innerHTML='<div class="placeholder">খোঁজা হচ্ছে…</div>';
+ try{
+  const [b,a]=await Promise.all([hJson(`editions/ben-${bk[0]}/${n}.json`),hJson(`editions/ara-${bk[0]}/${n}.json`).catch(()=>null)]);
+  const x=(b.hadiths&&b.hadiths[0])||b,y=a?((a.hadiths&&a.hadiths[0])||a):{};
+  const h={n:x.hadithnumber||n,bn:x.text||'',ar:y.text||'',g:(x.grades||[]).map(g=>g.grade).filter(Boolean).join(', ')};
+  HS.list=[h];o.innerHTML=hCard(h,0);
+ }catch(e){o.innerHTML='<div class="msg">এই নম্বরের হাদিস পাওয়া যায়নি, অথবা ইন্টারনেট সংযোগ নেই।</div>'}
+}
+
 async function go(silent){
  if(!API&&!DEMO){showSetup();syncUI();return}
  if(!live()){await READY}
@@ -1687,7 +1865,7 @@ function feeText(sid,t,key){
   mon=e?'':(()=>{try{return new Intl.DateTimeFormat('bn-BD',{year:'numeric',month:'long'}).format(new Date(key+'-01T00:00:00'))}catch(_){return key}})(),
   what=e?((ex?ex.data.name:'পরীক্ষা')+'-এর পরীক্ষার ফি'):(mon+'-এর মাসিক বেতন'),
   dt=p.data.date?admD(p.data.date):'',
-  text=`আসসালামু আলাইকুম। শ্রদ্ধেয় অভিভাবক,\n${d.name} (${d.cls}${d.roll?', রোল '+bn(String(d.roll)):''}) এর ${what} ৳${bn(String(p.data.amount))} টাকা${dt?' '+dt+' তারিখে':''} জমা হয়েছে। জাযাকুমুল্লাহু খাইরান।\n\n— ${ST.name||MNAME}`;
+  text=`আসসালামু আলাইকুম। শ্রদ্ধেয় অভিভাবক,\n${d.name} (${d.cls}${d.roll?', রোল '+bn(String(d.roll)):''}) এর ${what} ৳${bn(String(feeTotal(p.data)))} টাকা${!e&&(+p.data.khana||+p.data.bidyut)?' ('+feeParts(p.data)+')':''}${dt?' '+dt+' তারিখে':''} জমা হয়েছে। জাযাকুমুল্লাহু খাইরান।\n\n— ${ST.name||MNAME}`;
  return{text,phone:String(d.phone||'')}
 }
 function feePhone(v){let n=en(String(v||'')).replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);if(n.startsWith('01'))n='88'+n;return n.length>=11?n:''}
